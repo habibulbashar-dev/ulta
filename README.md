@@ -2,7 +2,7 @@
 
 **A label checker for text datasets.** A dataset can be labelled with care and still have two label names exchanged. Ulta compares it with a second dataset and tells you if that seems to have happened.
 
-[**Open Ulta**](https://panda6999.github.io/ulta/)
+[**Open Ulta**](https://habibulbashar-dev.github.io/ulta/)
 
 ![Ulta's first screen: a jar of chillies labelled Sadness and a jar of drops labelled Anger](docs/preview.png)
 
