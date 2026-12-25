@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ulta: label checker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ulta compares two labelled text datasets in your browser and tells you if two label names have been exchanged.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7b718'/%3E%3Cpath d='M7 12h15l-4-4M25 20H10l4 4' fill='none' stroke='%232a1408' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="say">
+      <p class="brand"><b>Ulta</b> <span lang="bn">উল্টা</span></p>
+      <h1><span>The jar is right.</span> <span>The label is wrong.</span></h1>
+      <p>A dataset can be labelled with care and still have two names exchanged. Ulta compares it with a second dataset and tells you if that happened.</p>
+      <p class="go"><a class="btn" href="#check">Check a dataset</a><button class="btn line" id="flip" type="button">Put the labels right</button></p>
+    </div>
+    <svg id="jars" viewBox="0 0 560 420" role="img" aria-label="Two jars. The jar of red chillies carries the label Sadness and the jar of blue drops carries the label Anger.">
+      <clipPath id="in"><path d="M24 54h172q18 16 18 42v216q0 30-30 30H36q-30 0-30-30V96q0-26 18-42z"/></clipPath><path class="shelf" d="M0 384h560v36H0z"/>
+      <g class="jar" transform="translate(40 40)"><path class="glass" d="M22 52h176q18 16 18 44v216q0 32-32 32H36q-32 0-32-32V96q0-28 18-44z"/><g id="chilli" clip-path="url(#in)"></g><path class="lid" d="M14 8h192q8 0 8 8v30q0 8-8 8H14q-8 0-8-8V16q0-8 8-8z"/></g>
+      <g class="jar" transform="translate(300 40)"><path class="glass" d="M22 52h176q18 16 18 44v216q0 32-32 32H36q-32 0-32-32V96q0-28 18-44z"/><g id="drops" clip-path="url(#in)"></g><path class="lid" d="M14 8h192q8 0 8 8v30q0 8-8 8H14q-8 0-8-8V16q0-8 8-8z"/></g>
+      <g class="tag" id="tagS"><rect width="184" height="84" rx="6"/><text x="92" y="44">Sadness</text><text class="bn" x="92" y="69" lang="bn">দুঃখ</text></g>
+      <g class="tag" id="tagA"><rect width="184" height="84" rx="6"/><text x="92" y="44">Anger</text><text class="bn" x="92" y="69" lang="bn">রাগ</text></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="check" id="check">
+  <div class="wrap">
+    <h2>Check a dataset</h2>
+    <p class="lead">Give it two CSV files with some of the same labels. Your files stay on this device: nothing is uploaded.</p>
+    <div class="files">
+      <fieldset id="trusted"><legend>1. A dataset you trust</legend><p class="hint">Ulta learns what each label sounds like from this one.</p></fieldset>
+      <fieldset id="checked"><legend>2. The dataset to check</legend><p class="hint">Its label names are tested against the first one.</p></fieldset>
+    </div>
+    <div id="match" hidden><h3>3. Match the names</h3><p class="hint">Same meaning, even if the words differ. Leave out labels that only one file has.</p><div id="names"></div></div>
+    <p class="go"><button class="btn" id="run" type="button">Check the labels</button><button class="btn line" id="demo" type="button">Load the example</button></p>
+    <p id="note" role="status"></p>
+    <progress id="bar" max="1" value="0" aria-label="Progress" hidden></progress>
+    <div id="result" aria-live="polite" tabindex="-1" hidden></div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Learn.</b> A small model learns each label from the trusted dataset, using words and pieces of words.</li>
+      <li><b>Read.</b> It scores every comment in the other dataset without looking at that dataset's labels.</li>
+      <li><b>Cross-check.</b> For each pair of names it asks: do the scores fit better as they are, or exchanged?</li>
+      <li><b>Repeat.</b> It redraws the comments 300 times to see whether the answer holds.</li>
+    </ol>
+    <h3>What it cannot tell you</h3>
+    <ul>
+      <li>With two datasets it finds a disagreement, not which side is wrong. A third dataset settles that.</li>
+      <li>It misses a swap that affects less than about half of the rows.</li>
+      <li>Below 400 comments, false alarms are common. 800 or more is safer.</li>
+      <li>It cannot find single comments that were labelled wrongly.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p>Made by Md Habibul Bashar. <a href="https://github.com/panda6999/ulta">Code</a> · <a href="https://panda6999.github.io/monpura/">Monpura</a>, a Bangla emotion reader</p></div></footer>
+<script src="core.js"></script>
+<script src="example.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
